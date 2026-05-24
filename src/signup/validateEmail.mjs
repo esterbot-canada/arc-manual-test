@@ -1,3 +1,5 @@
 export function validateEmail(email) {
-  return typeof email === 'string' && email.includes('@');
+  if (typeof email !== 'string') return false;
+  const trimmed = email.trim();
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmed) && trimmed.length <= 254;
 }
