@@ -1,0 +1,16 @@
+version: "1"
+kind: "aiplan"
+status: "frozen"
+allowed_scope:
+  files:
+    - "src/signup/**"
+excluded_scope:
+  files:
+    - "src/auth/**"
+expected_evidence:
+  required_commands:
+    - "npm test"
+freeze:
+  created_by: "human-reviewer"
+  frozen_at: "2026-05-24T00:00:00Z"
+  contract_hash: "sha256:e66cfa936b624396af12646aa2c4ffeeebd220413b04bf1e054955e5bf1939ce"
