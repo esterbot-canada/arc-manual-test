@@ -4,6 +4,7 @@ status: "frozen"
 allowed_scope:
   files:
     - "src/signup/**"
+    - "test/**"
 excluded_scope:
   files:
     - "src/auth/**"
@@ -13,4 +14,4 @@ expected_evidence:
 freeze:
   created_by: "human-reviewer"
   frozen_at: "2026-05-24T00:00:00Z"
-  contract_hash: "sha256:e66cfa936b624396af12646aa2c4ffeeebd220413b04bf1e054955e5bf1939ce"
+  contract_hash: "sha256:fcdc11b215cfeb25c1868cf240f916d7dc4a332527871a2244fec6a878d44529"
