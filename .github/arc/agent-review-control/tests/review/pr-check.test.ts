@@ -43,6 +43,14 @@ test('passes when files stay in scope and required command succeeds', () => {
   assert.equal(result.status, 'Pass');
   assert.deepEqual(result.focusQuestions, []);
   assert.match(result.markdown, /ARC Trust Brief: Pass/);
+  assert.match(result.markdown, /Allowed scope: src\/signup\/\*\*/);
+  assert.match(result.markdown, /Excluded scope: src\/auth\/\*\*/);
+  assert.match(result.markdown, /Changed files: src\/signup\/Form.tsx/);
+  assert.match(result.markdown, /Frozen contract hash verified: sha256:/);
+  assert.match(result.markdown, /Required command passed: npm test -- SignupForm/);
+  assert.doesNotMatch(result.markdown, /Diff source:/);
+  assert.doesNotMatch(result.markdown, /trusted_ci/);
+  assert.doesNotMatch(result.markdown, /provider_verified/);
 });
 
 test('needs review for outside allowed scope and missing command receipts', () => {

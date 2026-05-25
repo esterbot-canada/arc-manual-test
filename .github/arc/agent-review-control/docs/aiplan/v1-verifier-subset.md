@@ -57,10 +57,10 @@ The local action at `.github/actions/arc-pr-check` runs the deterministic verifi
 Expected workflow behavior:
 
 - **Pass** exits 0.
-- **Needs Review** exits 0 in the GitHub action so reviewers see the Trust Brief without a fake red CI failure.
+- **Needs Review** exits 1 by default so required GitHub checks can block merge.
 - **Blocked** exits 1.
 
-For Needs Review, the action also emits a GitHub warning annotation so the check is not visually silent/green-only.
+For local demos/report-only jobs, `arc-pr-check.mjs` supports `--allow-needs-review-exit-0`, but the default GitHub workflow does not use it.
 
 The sample workflow at `.github/workflows/arc-pr-check.yml` builds a trusted CI command receipt, runs ARC against the provider PR base/head event, and posts the Trust Brief back to the pull request.
 

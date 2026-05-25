@@ -107,7 +107,7 @@ test('ARC workflow passes only when frozen contract, provider diff, scope, and t
   assert.equal(checkRun.status, 0, checkRun.stderr);
   assert.match(brief, /## ARC Trust Brief: Pass/);
   assert.match(brief, /Changed files stayed inside approved scope/);
-  assert.match(brief, /Trusted CI required command receipt reported exit 0/);
+  assert.match(brief, /Required command passed: node -e/);
 });
 
 test('ARC workflow blocks excluded-scope drift even when required command receipts pass', async () => {

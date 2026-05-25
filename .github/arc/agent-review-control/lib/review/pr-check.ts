@@ -65,8 +65,6 @@ export function createArcPrCheck(input: ArcPrCheckInput): ArcPrCheckResult {
     `Excluded scope: ${parsedPlan.plan.excluded_scope.files.length > 0 ? parsedPlan.plan.excluded_scope.files.join(', ') : 'none'}`,
     `Changed files: ${input.changedFiles.length > 0 ? input.changedFiles.join(', ') : 'none'}`,
     `Frozen contract hash verified: ${contractHash.actualHash}`,
-    `Diff source: ${input.diffSource ? `${input.diffSource.description} (${input.diffSource.trust})` : 'unknown'}`,
-    'Command receipts must be trusted_ci to count as machine-verified evidence. Agent-reported receipts are reviewer hints only.',
   ];
 
   if (!input.diffSource || input.diffSource.trust !== 'provider_verified') {
@@ -112,10 +110,10 @@ export function createArcPrCheck(input: ArcPrCheckInput): ArcPrCheckResult {
 
   for (const command of commands.satisfiedCommands) {
     if (trustedReceiptCommands.has(command)) {
-      receipts.push(`Trusted CI required command receipt reported exit 0: ${command}`);
+      receipts.push(`Required command passed: ${command}`);
     } else {
       focusQuestions.push(`Was '${command}' verified by CI/provider evidence? Impact: agent-reported command receipts can be forged.`);
-      receipts.push(`Agent-reported required command receipt reported exit 0: ${command}`);
+      receipts.push(`Agent-reported command, not trusted evidence: ${command}`);
     }
   }
 
@@ -127,7 +125,7 @@ export function createArcPrCheck(input: ArcPrCheckInput): ArcPrCheckResult {
         : 'This PR crossed an explicit excluded scope boundary in the frozen .aiplan.'
       : status === 'Needs Review'
         ? 'This PR has scope or required-evidence issues that should be inspected before normal review.'
-        : 'Changed files stayed inside approved scope and trusted CI required command receipts reported exit 0.';
+        : 'Changed files stayed inside approved scope and required checks passed.';
 
   const markdown = renderTrustBriefMarkdown({ status, summaryReason, focusQuestions, receipts });
   return { status, summaryReason, focusQuestions, receipts, markdown };

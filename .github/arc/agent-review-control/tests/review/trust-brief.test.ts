@@ -28,7 +28,7 @@ test('renders max three focus questions with collapsible receipts', () => {
 test('renders pass state without focus questions', () => {
   const markdown = renderTrustBriefMarkdown({
     status: 'Pass',
-    summaryReason: 'Changed files stayed inside approved scope and trusted CI required command receipts reported exit 0.',
+    summaryReason: 'Changed files stayed inside approved scope and required checks passed.',
     focusQuestions: [],
     receipts: [],
   });
